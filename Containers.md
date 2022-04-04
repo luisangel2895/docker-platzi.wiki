@@ -80,7 +80,7 @@ docker inspect festive_pike -> to see all configuration of container with its na
 
 docker run --name hello-angel hello-world -> to create and run a container with a specific name in this case "hello-angel"
 
-NOTE : We dont have 2 containers with the same name
+**NOTE:** We dont have 2 containers with the same name
 
 docker rename hello-angel hola-angel -> this rename a name of a container in this case change the name to hola-angel
 
@@ -101,7 +101,7 @@ docker ps -a
     2c040835f71b   ubuntu    "bash"    8 seconds ago   Exited (0) 7 seconds ago             bold_euclid
 ```
 
-NOTE :COMMAND is the process that run the container when the container start running (in this case is bash), and the response of this process is the STATUS (in this case 0 in linux 0 means successfull other numers are a warnings or errors.)
+**NOTE:** COMMAND is the process that run the container when the container start running (in this case is bash), and the response of this process is the STATUS (in this case 0 in linux 0 means successfull other numers are a warnings or errors.)
 This process in specific run the bash in linux and dont receive any parameters (any command linux as sudo su, etc) so finish the process and return STATUS 0.
 
 So now we create other linux container using the interactive mode.
@@ -133,7 +133,7 @@ Each container run as a service in the SO executing the "main process of the con
 
 We can define the COMMAND that we want to the container running writing the command after the name of the container.
 
-NOTE: In general --detach or -d not link the standar input and standart output of the container, so the container run in background.
+**NOTE:** In general --detach or -d not link the standar input and standart output of the container, so the container run in background.
 
 ```bash
 docker run --name linux-angel -d ubuntu tail -f /dev/null -> with this command we define as main process "tail -f /dev/null"
@@ -204,7 +204,7 @@ docker logs proxy -> we can see the last logs of one container with name or id
 docker logs -f proxy -> we can see the logs in real time
 ```
 
-NOTE -> As we can if we exit with ctl+c into "docker logs" the container still running because this logs isnt the main process, so its a best practice first create a container and after run the logs
+**NOTE:** As we can if we exit with ctl+c into "docker logs" the container still running because this logs isnt the main process, so its a best practice first create a container and after run the logs
 
 We can see logs is see in real time but the only n number of last logs for that we can use tail, like this:
 
