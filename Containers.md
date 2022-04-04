@@ -80,7 +80,7 @@ docker inspect festive_pike -> to see all configuration of container with its na
 
 docker run --name hello-angel hello-world -> to create and run a container with a specific name in this case "hello-angel"
 
-**NOTE:** We dont have 2 containers with the same name
+NOTE: We don't have 2 containers with the same name
 
 docker rename hello-angel hola-angel -> this rename a name of a container in this case change the name to hola-angel
 
@@ -211,3 +211,5 @@ We can see logs is see in real time but the only n number of last logs for that 
 ```bash
 docker logs --tail 10 -f proxy
 ```
+
+[Basic Concepts](Basic-Concepts)<<PREV                                                                        NEXT>>[Data in Docker](Data-in-Docker)
