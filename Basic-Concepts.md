@@ -79,3 +79,5 @@ As the image in docker we have 4 identities:
 - Images &#8594; artifacts that docker create per each container to distribute the containers.
 - Data volumes &#8594; security access to a files in the host machine.
 - Network &#8594; are the networks that allow communicate containers to container, and containers with external servers.
+
+**Next page** >>>> [Containers](Containers)
