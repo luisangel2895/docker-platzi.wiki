@@ -58,8 +58,8 @@ By default docker run into native Linux so when we install docker in windows and
 Now in the terminal we can use those commands:
 
 ```bash
-docker --version &#8594; show the version of docker
-docker info &#8594; information about our docker installation like :  kernel Linux , ram memory, etc.
+docker --version -> show the version of docker
+docker info -> information about our docker installation like :  kernel Linux , ram memory, etc.
 ```
 
 # Arquitecture of Docker
