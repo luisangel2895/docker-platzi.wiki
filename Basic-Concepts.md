@@ -1,8 +1,6 @@
-# DOCKER
-
 Standard to development, distribute and execute aplications, in software we have 3 big problems
 
-- Building -> how create a software the big part is how to write a code.
+- Building &#8594; how create a software the big part is how to write a code.
 - Distribution -> how to put the artifacts in the nessesary hardware like (servers, desktop, phone, (when we create an app this creation builded a aritfact like binary, file.jar, apk)
 - Execution -> how run this software in this hardware, in especific how to run the artifact in the pc servers, or phones (the pc, phone or server when we write our code is diferent to the pc, phone or server in production).
 
