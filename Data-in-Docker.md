@@ -55,7 +55,38 @@ We connect with /data/db because into mongo container this is the path when mong
 ![image](https://user-images.githubusercontent.com/16966767/161553616-e84b55fa-f4ef-40fe-bd11-5fe08fc9b35a.png)
 
 
-**NOTE:** Basically the bind mount is like a connection into a folder in our host and a folder into a container but bind mount give to container the total access to the folder in the host, so if the folder in the host is a root folder and the container isnt very trustworthy probably this generate security problems for our host.
+**NOTE:** Basically the bind mount is like a connection into a folder in our host and a folder into a container but bind mount give to container the total access to the folder in the host, so if the folder in the host is a root folder and the container isn't very trustworthy probably this generate security problems for our host.
 
- 
+# Volumes
+
+This is the standard to manage data in docker, this way appears recently for the security problems with bind mount, docker create a space into the host that only docker can access  from docker, but this space that create docker is placed into docker, With volumes we can be more organized too.
+
+Docker by default create a volumes when we create a containers, to see the list of volume we use:
+
+![image](https://user-images.githubusercontent.com/16966767/161672221-0f0e51d2-4854-4dad-b9b3-d71cee8faab4.png)
+
+We can create a volume with "docker volume create name" like this:
+
+![image](https://user-images.githubusercontent.com/16966767/161672319-327dd6fd-90d8-49ef-855a-b0eac706b810.png)
+
+Now we create a mongo container and mount a volume in /data/db to mound a volume in docker we need to use "--mound src="nameVolume, dst="pathContainer" so:
+
+![image](https://user-images.githubusercontent.com/16966767/161703334-1baabc81-14a2-45e0-a477-8b109c21e841.png)
+
+If we inspect this container we can see in the mount section this volume:
+
+![image](https://user-images.githubusercontent.com/16966767/161703497-2a1ef68e-9e5b-4cd6-bbf2-651485738a9a.png)
+
+![image](https://user-images.githubusercontent.com/16966767/161703468-370ee395-6fdd-4d31-8a05-ce67f69be419.png)
+
+Now we add a data into mongo container:
+
+![image](https://user-images.githubusercontent.com/16966767/161704017-66819cc5-6ee1-4a22-82cc-61b9efc65b6c.png)
+
+Now to see the working of the volumes i delete the container and I create a new mongo container mounted with this volume.
+
+![image](https://user-images.githubusercontent.com/16966767/161704370-a058a56c-38fa-4efa-bab0-ef39a78a83ca.png)
+
+We can see that the data saved in the volume still exist in this new volume, so this is currently the best way to share information between containers.
+
 
