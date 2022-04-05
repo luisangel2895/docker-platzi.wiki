@@ -83,10 +83,55 @@ Now we add a data into mongo container:
 
 ![image](https://user-images.githubusercontent.com/16966767/161704017-66819cc5-6ee1-4a22-82cc-61b9efc65b6c.png)
 
-Now to see the working of the volumes i delete the container and I create a new mongo container mounted with this volume.
+Now to see the working of the volumes I delete the container and I create a new mongo container mounted with this volume.
 
 ![image](https://user-images.githubusercontent.com/16966767/161704370-a058a56c-38fa-4efa-bab0-ef39a78a83ca.png)
 
 We can see that the data saved in the volume still exist in this new volume, so this is currently the best way to share information between containers.
+
+# Insert and Extract files
+
+We can copy file from the host to the container for that we can use "cp command", first we see how to copy a file from the host into a folder /testing in ubuntu container:
+
+![image](https://user-images.githubusercontent.com/16966767/161824793-ce0d5581-a867-4155-943a-8733b7ba6d60.png)
+
+From the host we create a file prueba.txt and sent this file to the folder /testing into the ubuntu container with the name test.txt, the command cp use this structure:
+
+```bash
+docker cp PathfileHost nameContainer:/pathFileContainer (if this path dont exist into the container docker will create it)
+```
+
+![image](https://user-images.githubusercontent.com/16966767/161838124-956eb9ef-4193-49ca-bf89-461f1c9a6026.png)
+
+Now we delete prueba.txt and we copy the testing folder from the container to the host in the folder /localtesting the structure is similar:
+
+```bash
+docker cp nameContainer:/pathContainer PathfileHost
+```
+So the cp command is : ```cp pathFrom pathTo  ``` and we use ":" for paths in the container.
+
+![image](https://user-images.githubusercontent.com/16966767/161838706-dfa42bd4-a79b-42cc-a1f1-a7dd42cf400b.png)
+
+**NOTE:** We can use docker cp in all container inclusive in the turned off containers.
+
+# Difference into mount-bind and volume
+
+![image](https://user-images.githubusercontent.com/16966767/161839360-6e9393de-f622-4931-9311-ed7843a89169.png)
+
+We can see that the a container have 3 ways to access to system files in the host:
+- bind mount -> container are linked directly with a files system of the host
+- volume ->  container are linked to a volumes that are a space of memory into the host created by docker when only docker have access to this space of memory
+- tmpfs mount (only avaliable in linux host) -> is like a volume that only exist in the memory of the container, so if the container are deleted this volume disappear, we use this when we need to save script to test the container like antivirus, etc.
+
+In we use usually this types for:
+- bind mount -> development, fast test
+- volume -> share data into containers
+- tmps mount -> save script to test the containers
+
+
+
+
+
+
 
 
