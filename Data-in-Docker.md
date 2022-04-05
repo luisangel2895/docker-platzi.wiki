@@ -128,10 +128,4 @@ In we use usually this types for:
 - volume -> share data into containers
 - tmps mount -> save script to test the containers
 
-
-
-
-
-
-
-
+**Next >> [Images](Images)**
