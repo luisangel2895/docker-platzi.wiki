@@ -212,4 +212,4 @@ We can see logs is see in real time but the only n number of last logs for that 
 docker logs --tail 10 -f proxy
 ```
 
-**[Basic Concepts](Basic-Concepts) << Prev**__________________________________________________________________________**Next >> [Data in Docker](Data-in-Docker)**
+**[Basic Concepts](Basic-Concepts) << Prev**_________________**Next >> [Data in Docker](Data-in-Docker)**
