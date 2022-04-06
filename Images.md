@@ -15,9 +15,13 @@ In docker hub we can see the diverent version or tags of each image for example 
 
 ![image](https://user-images.githubusercontent.com/16966767/161880223-bdd35909-9da8-4b0a-b7e4-0e6265c03c60.png)
 
-We can get images from the docker-hub or for a private repositories to get image from docker hub we use:
+We can get images from the docker-hub or for a private repositories, to get image from docker hub we use:
 
  ```docker pull imageName:version```
 
 ![image](https://user-images.githubusercontent.com/16966767/161879393-505bb90e-e218-4794-b5d0-c8ffd7f547f5.png)
+
+![image](https://user-images.githubusercontent.com/16966767/161880337-b7c51a68-63f7-4331-9047-c0029d4cc247.png)
+
+We need to consider that docker save all the image that we downloaded in our host, so we need to have only the necessary image for the space.
 
