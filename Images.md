@@ -11,6 +11,10 @@ With ```docker image ls``` we can see all the images that we have:
 
 An image is composed by layers, each line of downloading when we download an image is a layer, docker divide the image in layers to be more efficient, parallelizing the images, docker download the image from docker hub: https://hub.docker.com/
 
+In docker hub we can see the diverent version or tags of each image for example for ubuntu image:
+
+![image](https://user-images.githubusercontent.com/16966767/161880223-bdd35909-9da8-4b0a-b7e4-0e6265c03c60.png)
+
 We can get images from the docker-hub or for a private repositories to get image from docker hub we use:
 
  ```docker pull imageName:version```
