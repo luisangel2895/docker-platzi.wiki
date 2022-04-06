@@ -57,5 +57,16 @@ In this case we run this command into /images folder so the path is "."
 
 **NOTE: **The name of the image and the version must be in lowercase so we can use - to separate words.
 
+Each step in the Dockerfile is a layer in this case we have 2 layers:
+ 
+![image](https://user-images.githubusercontent.com/16966767/161885971-808af8d0-534a-41c7-b2c7-0557ea1dbf6a.png)
+
+And now we can see the image in docker image ls:
+
+![image](https://user-images.githubusercontent.com/16966767/161886047-1d9e560c-3a24-402d-9fc2-d64f336484ba.png)
+
+## Layers in image
+
+![image](https://user-images.githubusercontent.com/16966767/161886140-9ca02635-110a-41f4-84f9-6b34e241cf7e.png)
 
 
