@@ -9,3 +9,9 @@ With ```docker image ls``` we can see all the images that we have:
 
 **NOTE:** When we download a image from docker-hub and don't write the version by default, docker get the latest version, we cha see the version of our images in the TAG part in docker image ls.
 
+An image is composed by layers, each line of downloading when we download an image is a layer, docker divide the image in layers to be more efficient, parallelizing the images, docker download the image from docker hub: https://hub.docker.com/
+
+We can get images from the docker-hub or for a private repositories to get image from docker hub we use ```docker pull imageName:version```
+
+![image](https://user-images.githubusercontent.com/16966767/161879393-505bb90e-e218-4794-b5d0-c8ffd7f547f5.png)
+
