@@ -55,7 +55,7 @@ In this case we run this command into /images folder so the path is "."
 
 ![image](https://user-images.githubusercontent.com/16966767/161885731-e2d2885a-aad4-4235-9238-c8441cbfa9c7.png)
 
-**NOTE: **The name of the image and the version must be in lowercase so we can use - to separate words.
+**NOTE: ** The name of the image and the version must be in lowercase so we can use - to separate words.
 
 Each step in the Dockerfile is a layer in this case we have 2 layers:
  
@@ -69,4 +69,51 @@ And now we can see the image in docker image ls:
 
 ![image](https://user-images.githubusercontent.com/16966767/161886140-9ca02635-110a-41f4-84f9-6b34e241cf7e.png)
 
+**NOTE:** An image is a layer sets, so when we do the command build this buid point to the last layer (touch file), this layer point to the up layer (FROM ubuntu)
+and this layer point to the ubuntu:latest in docker hub(because we dont define the version into Dockerfile). Each layer is a difference with the before layer similar to git.
 
+4. Finally we create a container based in this image:
+
+![image](https://user-images.githubusercontent.com/16966767/161889149-4f4d338b-3a97-4e81-bd20-ac6e7c437ede.png)
+
+And into this container we can find the file hi-angel.txt that we order to create as layer into Dockfile.
+
+## Publish our image
+
+1. To publish our image first we need to login into docker with:
+
+```
+docker login
+```
+
+![image](https://user-images.githubusercontent.com/16966767/161889419-3e2c7f9f-f89a-49bf-a23d-a46bd8dd4f7e.png)
+
+2. Now we need to change the name to our image to a standar name in docker this standar name have this format:
+
+```
+usernameDocker/nameImageBase:ourVersionofImageBase
+```
+
+To change the name and version of a image we use : 
+
+```
+docker tag currentName:currentVersion newName:newVersion
+```
+
+![image](https://user-images.githubusercontent.com/16966767/161890145-21a3b5ba-a08d-4866-9981-c58db2f95fbb.png)
+
+When we do this we dont create a new image we only create a new tag, one tag is a name that point the last layer of an image so in this case we have 2 tags that points to the last layer (touch file), but not 2 images.
+
+![image](https://user-images.githubusercontent.com/16966767/161890286-cf2a7c8f-e116-4135-8f8f-f9ec557a1cf1.png)
+
+3. And now as to get the repository we use pull, similar to git to publish a repository we use "push", so : 
+
+```
+docker push nameImage:tagImage
+```
+
+![image](https://user-images.githubusercontent.com/16966767/161891004-3f666b8e-ea5f-4a2b-99d4-c7fb1e8d4557.png)
+
+Docker only push the layer (touch file), because docker has the other layers (FROM ubuntu) in the original repositories.
+
+**NOTE:** Now if we have 1 image and this image don't have activity in 6 months docker hub will delete it.
