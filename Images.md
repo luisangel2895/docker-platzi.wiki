@@ -170,13 +170,15 @@ We see that the last if a create a file and after in other layout I delete this 
 
 This practice to create a file in one layout and delete in other is a bad practice use space when we create the file that after we deleted and in one container when we install libraries or dependencies the space is important, usually the ideal is the less quantity of layouts and if we want to install one library in a container and after delete some files we do that in only 1 command or in only 1 layout. The layouts are immutable, so if docker find one layout with this id execute will be created faster.
 
-## Conclution
+## Conclusion
 
 In conclusion the images are the names that point to one layout when this layout can or not point to other layout.
 
-NOTE: One container is created based on an image, but docker add a mutable layout for a container in this mutable layout is saved all changes that we do in our container, like add files, things in interactive mode, etc.
+**NOTE:** One container is created based on an image, but docker add a mutable layout for a container in this mutable layout is saved all changes that we do in our container, like add files, things in interactive mode, etc.
 
 ![image](https://user-images.githubusercontent.com/16966767/162112611-3cee18c7-c926-4cde-bb7b-187828623be1.png)
 
+**NOTE:** We cant modify the layout of an image when the image was built except the mutable layout.
 
+We can became changes in the mutable layout in immutable with docker commit, similar to GitHub save the state of changes in a tag in this mutable layout but in this case like immutable so this immutable data committed now its a new layout.
 
