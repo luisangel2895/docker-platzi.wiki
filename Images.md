@@ -117,3 +117,66 @@ docker push nameImage:tagImage
 Docker only push the layer (touch file), because docker has the other layers (FROM ubuntu) in the original repositories.
 
 **NOTE:** Now if we have 1 image and this image don't have activity in 6 months docker hub will delete it.
+
+## Layout system
+
+An image in docker is a set of layouts, we can underestand how is compose an image with its Dockerfile, in dockerhub the public images has a public Dockerfile
+
+![image](https://user-images.githubusercontent.com/16966767/162102262-944464e8-786b-43f4-a2b3-4b38245d1deb.png)
+
+Each command into Dockerfile create a new layout, in the case on ubuntu latest has 3 layers:
+
+![image](https://user-images.githubusercontent.com/16966767/162102808-05f5eab1-be09-40ce-808a-c8b3c2c2e110.png)
+
+We can see the layers of an image in the console with the command "history"
+
+![image](https://user-images.githubusercontent.com/16966767/162103303-5a18c3ea-a16e-4e16-bd4c-12cb8a8c917e.png)
+
+We can see that in our image we have 3 layout, and the layout with need more processor is the fist layout.
+
+### Dive
+
+There are a tool called dive, we can install this tool here : https://github.com/wagoodman/dive, after installed dive with this we can see all features of an image like : layouts and the changes in each layout in the image:
+
+![image](https://user-images.githubusercontent.com/16966767/162108610-3513e3b5-c323-443b-91fa-580b99603a3b.png)
+
+Now we can see more detail of the image:
+
+![image](https://user-images.githubusercontent.com/16966767/162108056-0a27a7ef-eeb5-4cb6-885a-49dd8a80e5f0.png)
+
+When we push tab we go to the right panel and in the menu of this right panel we can choose what we can see of the image by default is all selected in this pannel:
+
+![image](https://user-images.githubusercontent.com/16966767/162108272-9996044d-0095-4c0b-974e-7d2ce555a01a.png)
+
+But we can use ctrl to unselected what we want, for this case we only select "added and atribute" with  this only show the files that are modified in this layout, so if we select the last layout (layout touch) we can see the file:
+
+![image](https://user-images.githubusercontent.com/16966767/162108578-30d42acd-1a3c-40d0-88ec-3abe05c1927c.png)
+
+Now in our Dockerfile we add other layout when we delete the file created into ubuntu:
+
+![image](https://user-images.githubusercontent.com/16966767/162108822-c6d3d7c0-b6ce-4a7e-853b-40f19a8acca6.png)
+
+Now we build the new image:
+
+![image](https://user-images.githubusercontent.com/16966767/162108962-ef9fd4bd-9cd9-4824-b7dc-90ee58be150d.png)
+
+Now we see the image with dive: 
+
+![image](https://user-images.githubusercontent.com/16966767/162109023-7a3c366b-9194-451e-b5f1-c2bf9bceee0d.png)
+
+![image](https://user-images.githubusercontent.com/16966767/162109366-f3a07c9f-4a22-4249-9412-a7bec7b4c712.png)
+
+We see that the last if a create a file and after in other layout I delete this file , I will create 2 layout (the layouts not delete themselves), the system of layout of docker is similar to commits in git, each layout is a difference compared with the before layout.
+
+This practice to create a file in one layout and delete in other is a bad practice use space when we create the file that after we deleted and in one container when we install libraries or dependencies the space is important, usually the ideal is the less quantity of layouts and if we want to install one library in a container and after delete some files we do that in only 1 command or in only 1 layout. The layouts are immutable, so if docker find one layout with this id execute will be created faster.
+
+## Conclution
+
+In conclusion the images are the names that point to one layout when this layout can or not point to other layout.
+
+NOTE: One container is created based on an image, but docker add a mutable layout for a container in this mutable layout is saved all changes that we do in our container, like add files, things in interactive mode, etc.
+
+![image](https://user-images.githubusercontent.com/16966767/162112611-3cee18c7-c926-4cde-bb7b-187828623be1.png)
+
+
+
